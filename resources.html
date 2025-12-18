@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resource Library | Marcbantu Africa</title>
+  <meta name="description" content="Free digital farming resources, guides, templates, and tutorials for African farmers. Download tools to improve farm management and productivity." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-green: #0f3d2e;
+      --secondary-green: #145c43;
+      --dark-green: #0b2d22;
+      --accent-yellow: #f4c430;
+      --light-yellow: #fef4d9;
+      --white: #ffffff;
+      --light-green: #1e7a5c;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--primary-green);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: rgba(11, 45, 34, 0.98);
+      padding: 15px 0;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    
+    .nav-logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent-yellow);
+      text-decoration: none;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav-link {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .nav-link:hover {
+      color: var(--accent-yellow);
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    .hero {
+      padding: 140px 20px 80px;
+      text-align: center;
+      background: linear-gradient(rgba(15,61,46,0.9), rgba(15,61,46,0.85)), url('https://images.unsplash.com/photo-1586773860418-dc22f8b874bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+      background-size: cover;
+      background-position: center;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+    
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--accent-yellow);
+      text-align: center;
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background-color: var(--accent-yellow);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 50px;
+      opacity: 0.9;
+    }
+    
+    /* Search Bar */
+    .search-section {
+      background-color: var(--dark-green);
+      border-radius: 12px;
+      padding: 40px;
+      margin: 40px auto;
+      text-align: center;
+    }
+    
+    .search-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .search-title {
+      color: var(--accent-yellow);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    
+    .search-box {
+      position: relative;
+      margin-bottom: 30px;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 16px 20px 16px 50px;
+      background-color: rgba(255,255,255,0.1);
+      border: 2px solid rgba(244,196,48,0.3);
+      border-radius: 8px;
+      color: var(--white);
+      font-size: 1.1rem;
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-yellow);
+    }
+    
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-yellow);
+      font-size: 1.2rem;
+    }
+    
+    .search-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    
+    .search-tag {
+      background-color: rgba(244,196,48,0.1);
+      color: var(--accent-yellow);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(244,196,48,0.3);
+    }
+    
+    .search-tag:hover {
+      background-color: rgba(244,196,48,0.2);
+    }
+    
+    .search-tag.active {
+      background-color: var(--accent-yellow);
+      color: var(--primary-green);
+    }
+    
+    /* Resource Categories */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+    
+    .category-card {
+      background-color: var(--secondary-green);
+      border-radius: 12px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(244,196,48,0.2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    .category-icon {
+      font-size: 3rem;
+      color: var(--accent-yellow);
+      margin-bottom: 20px;
+    }
+    
+    .category-title {
+      color: var(--accent-yellow);
+      font-size: 1.5rem;
+      margin: 0 0 15px;
+    }
+    
+    .category-count {
+      background-color: rgba(244,196,48,0.1);
+      color: var(--accent-yellow);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-top: 15px;
+    }
+    
+    /* Resource Cards */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+    
+    .resource-card {
+      background-color: var(--secondary-green);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(244,196,48,0.2);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .resource-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    .resource-header {
+      padding: 25px 25px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .resource-type {
+      width: 50px;
+      height: 50px;
+      background-color: rgba(244,196,48,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--accent-yellow);
+      flex-shrink: 0;
+    }
+    
+    .resource-title {
+      color: var(--accent-yellow);
+      font-size: 1.3rem;
+      margin: 0;
+      flex-grow: 1;
+    }
+    
+    .resource-content {
+      padding: 20px 25px;
+      flex-grow: 1;
+    }
+    
+    .resource-description {
+      margin-bottom: 20px;
+    }
+    
+    .resource-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .resource-footer {
+      padding: 20px 25px;
+      background-color: rgba(0,0,0,0.1);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .resource-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .resource-tag {
+      background-color: rgba(244,196,48,0.1);
+      color: var(--accent-yellow);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+    }
+    
+    .download-btn {
+      background-color: var(--accent-yellow);
+      color: var(--primary-green);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .download-btn:hover {
+      background-color: var(--white);
+      transform: translateY(-3px);
+    }
+    
+    /* Tutorial Section */
+    .tutorials-section {
+      background-color: var(--dark-green);
+      border-radius: 12px;
+      padding: 50px;
+      margin: 80px 0;
+    }
+    
+    .tutorials-title {
+      color: var(--accent-yellow);
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .tutorials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .tutorial-card {
+      background-color: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .tutorial-thumbnail {
+      height: 180px;
+      background-color: #000;
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .tutorial-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+    }
+    
+    .play-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(244,196,48,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .tutorial-card:hover .play-overlay {
+      opacity: 1;
+    }
+    
+    .play-icon {
+      width: 60px;
+      height: 60px;
+      background-color: var(--accent-yellow);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-green);
+      font-size: 1.5rem;
+    }
+    
+    .tutorial-info {
+      padding: 20px;
+    }
+    
+    .tutorial-name {
+      color: var(--accent-yellow);
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+    
+    .tutorial-duration {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 15px;
+    }
+    
+    /* Tools Section */
+    .tools-section {
+      margin: 80px 0;
+    }
+    
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .tool-card {
+      background-color: var(--secondary-green);
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid rgba(244,196,48,0.2);
+    }
+    
+    .tool-icon {
+      font-size: 3rem;
+      color: var(--accent-yellow);
+      margin-bottom: 20px;
+    }
+    
+    .tool-title {
+      color: var(--accent-yellow);
+      font-size: 1.5rem;
+      margin: 0 0 15px;
+    }
+    
+    .tool-desc {
+      margin-bottom: 25px;
+    }
+    
+    /* Download Counter */
+    .downloads-counter {
+      background-color: rgba(244,196,48,0.1);
+      border-radius: 12px;
+      padding: 40px;
+      margin: 60px 0;
+      text-align: center;
+    }
+    
+    .counter-title {
+      color: var(--accent-yellow);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    
+    .counter-value {
+      font-size: 4rem;
+      font-weight: bold;
+      color: var(--accent-yellow);
+      margin-bottom: 10px;
+    }
+    
+    .counter-label {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    /* Newsletter */
+    .newsletter-section {
+      background-color: var(--dark-green);
+      border-radius: 12px;
+      padding: 50px;
+      margin: 80px 0;
+      text-align: center;
+    }
+    
+    .newsletter-title {
+      color: var(--accent-yellow);
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    
+    .newsletter-form {
+      max-width: 600px;
+      margin: 40px auto 0;
+      display: flex;
+      gap: 15px;
+    }
+    
+    @media (max-width: 768px) {
+      .newsletter-form {
+        flex-direction: column;
+      }
+    }
+    
+    .newsletter-input {
+      flex-grow: 1;
+      padding: 15px 20px;
+      background-color: rgba(255,255,255,0.1);
+      border: 2px solid rgba(244,196,48,0.3);
+      border-radius: 8px;
+      color: var(--white);
+      font-size: 1rem;
+    }
+    
+    .newsletter-input:focus {
+      outline: none;
+      border-color: var(--accent-yellow);
+    }
+    
+    .newsletter-btn {
+      background-color: var(--accent-yellow);
+      color: var(--primary-green);
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .newsletter-btn:hover {
+      background-color: var(--white);
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(rgba(15,61,46,0.9), rgba(15,61,46,0.9)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+      margin: 60px 0;
+    }
+    
+    .cta-section h2 {
+      font-size: 2.5rem;
+      color: var(--accent-yellow);
+      margin-bottom: 20px;
+    }
+    
+    .cta-section p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+    
+    .cta-button {
+      background-color: var(--accent-yellow);
+      color: var(--primary-green);
+      padding: 18px 40px;
+      display: inline-block;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      border: 2px solid var(--accent-yellow);
+    }
+    
+    .cta-button:hover {
+      background-color: transparent;
+      color: var(--accent-yellow);
+      transform: translateY(-5px);
+    }
+    
+    /* Footer */
+    footer {
+      background-color: var(--dark-green);
+      text-align: center;
+      padding: 50px 20px 30px;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+      margin-top: 80px;
+    }
+    
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--accent-yellow);
+    }
+    
+    .footer-logo {
+      font-size: 2rem;
+      color: var(--accent-yellow);
+      margin-bottom: 20px;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    
+    .footer-link {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-link:hover {
+      color: var(--accent-yellow);
+    }
+    
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .social-icon {
+      color: var(--white);
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      color: var(--accent-yellow);
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--dark-green);
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .search-section {
+        padding: 30px 20px;
+      }
+      
+      .tutorials-section, .newsletter-section {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Marcbantu Africa</a>
+      <button class="mobile-menu-btn" id="menuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="digital-tools.html" class="nav-link">Digital Tools</a>
+        <a href="training.html" class="nav-link">Training</a>
+        <a href="case-studies.html" class="nav-link">Case Studies</a>
+        <a href="resources.html" class="nav-link active">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1>Digital Farming Resource Library</h1>
+    <p>Free guides, templates, tools, and tutorials to help you succeed with digital farming technology.</p>
+    <a href="#search" class="cta-button">Start Exploring Resources</a>
+  </header>
+
+  <!-- Search Section -->
+  <section id="search">
+    <div class="search-section">
+      <div class="search-container">
+        <h2 class="search-title">Find Exactly What You Need</h2>
+        <p>Search our library of free digital farming resources. Filter by topic, resource type, or language.</p>
+        
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search-input" placeholder="Search for resources (e.g., 'expense tracking', 'planting schedule', 'weather data')" id="searchInput">
+        </div>
+        
+        <div class="search-tags">
+          <span class="search-tag active" data-tag="all">All Resources</span>
+          <span class="search-tag" data-tag="guides">Guides</span>
+          <span class="search-tag" data-tag="templates">Templates</span>
+          <span class="search-tag" data-tag="tools">Tools</span>
+          <span class="search-tag" data-tag="videos">Video Tutorials</span>
+          <span class="search-tag" data-tag="mobile">Mobile Apps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resource Categories -->
+  <section>
+    <h2 class="section-title">Browse by Category</h2>
+    <p class="section-subtitle">Find resources organized by farming topics and technology areas.</p>
+    
+    <div class="categories-grid">
+      <div class="category-card fade-in" data-category="planning">
+        <i class="fas fa-calendar-alt category-icon"></i>
+        <h3 class="category-title">Farm Planning</h3>
+        <p>Seasonal planning tools, crop rotation guides, and activity scheduling templates.</p>
+        <span class="category-count">12 Resources</span>
+      </div>
+      
+      <div class="category-card fade-in" data-category="finance">
+        <i class="fas fa-calculator category-icon"></i>
+        <h3 class="category-title">Financial Management</h3>
+        <p>Expense tracking, budget templates, and profitability analysis tools.</p>
+        <span class="category-count">8 Resources</span>
+      </div>
+      
+      <div class="category-card fade-in" data-category="production">
+        <i class="fas fa-chart-line category-icon"></i>
+        <h3 class="category-title">Production Tracking</h3>
+        <p>Yield monitoring, quality assessment, and performance analysis resources.</p>
+        <span class="category-count">10 Resources</span>
+      </div>
+      
+      <div class="category-card fade-in" data-category="technology">
+        <i class="fas fa-mobile-alt category-icon"></i>
+        <h3 class="category-title">Mobile Technology</h3>
+        <p>Smartphone guides, app tutorials, and mobile data collection tools.</p>
+        <span class="category-count">15 Resources</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Resources -->
+  <section>
+    <h2 class="section-title">Most Downloaded Resources</h2>
+    <p class="section-subtitle">These are the most popular resources among farmers using Marcbantu tools.</p>
+    
+    <div class="resources-grid">
+      <!-- Resource 1 -->
+      <div class="resource-card fade-in" data-category="templates guides" data-tags="planning,budget">
+        <div class="resource-header">
+          <div class="resource-type">
+            <i class="fas fa-file-excel"></i>
+          </div>
+          <h3 class="resource-title">Farm Expense Tracker Template</h3>
+        </div>
+        <div class="resource-content">
+          <p class="resource-description">A simple Excel template to track all farm expenses by category. Works offline and can be used on mobile phones.</p>
+          <div class="resource-meta">
+            <span><i class="far fa-file"></i> Excel Template</span>
+            <span><i class="far fa-clock"></i> Updated: June 2024</span>
+          </div>
+        </div>
+        <div class="resource-footer">
+          <div class="resource-tags">
+            <span class="resource-tag">Planning</span>
+            <span class="resource-tag">Budget</span>
+          </div>
+          <button class="download-btn" data-resource="expense-tracker">
+            <i class="fas fa-download"></i> Download
+          </button>
+        </div>
+      </div>
+      
+      <!-- Resource 2 -->
+      <div class="resource-card fade-in" data-category="guides" data-tags="mobile,technology">
+        <div class="resource-header">
+          <div class="resource-type">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3 class="resource-title">Smartphone Farming Guide</h3>
+        </div>
+        <div class="resource-content">
+          <p class="resource-description">Step-by-step guide to using smartphones for farm management. Includes tips for low-data usage and offline functionality.</p>
+          <div class="resource-meta">
+            <span><i class="far fa-file-pdf"></i> PDF Guide</span>
+            <span><i class="fas fa-language"></i> 5 Languages</span>
+          </div>
+        </div>
+        <div class="resource-footer">
+          <div class="resource-tags">
+            <span class="resource-tag">Mobile</span>
+            <span class="resource-tag">Technology</span>
+          </div>
+          <button class="download-btn" data-resource="smartphone-guide">
+            <i class="fas fa-download"></i> Download
+          </button>
+        </div>
+      </div>
+      
+      <!-- Resource 3 -->
+      <div class="resource-card fade-in" data-category="tools" data-tags="planning,weather">
+        <div class="resource-header">
+          <div class="resource-type">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3 class="resource-title">Planting Date Calculator</h3>
+        </div>
+        <div class="resource-content">
+          <p class="resource-description">Interactive tool to calculate optimal planting dates based on your location, crop type, and local weather patterns.</p>
+          <div class="resource-meta">
+            <span><i class="fas fa-tools"></i> Web Tool</span>
+            <span><i class="fas fa-mobile-alt"></i> Mobile-Friendly</span>
+          </div>
+        </div>
+        <div class="resource-footer">
+          <div class="resource-tags">
+            <span class="resource-tag">Planning</span>
+            <span class="resource-tag">Weather</span>
+          </div>
+          <button class="download-btn" data-resource="planting-calculator">
+            <i class="fas fa-external-link-alt"></i> Open Tool
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- More Resources -->
+    <div class="resources-grid" style="margin-top: 40px;">
+      <!-- Resource 4 -->
+      <div class="resource-card fade-in" data-category="templates" data-tags="production,quality">
+        <div class="resource-header">
+          <div class="resource-type">
+            <i class="fas fa-clipboard-check"></i>
+          </div>
+          <h3 class="resource-title">Crop Quality Assessment Form</h3>
+        </div>
+        <div class="resource-content">
+          <p class="resource-description">Standardized form for assessing crop quality at harvest. Helps maintain consistency and meet buyer requirements.</p>
+          <div class="resource-meta">
+            <span><i class="far fa-file-word"></i> Word Template</span>
+            <span><i class="far fa-clock"></i> Updated: May 2024</span>
+          </div>
+        </div>
+        <div class="resource-footer">
+          <div class="resource-tags">
+            <span class="resource-tag">Production</span>
+            <span class="resource-tag">Quality</span>
+          </div>
+          <button class="download-btn" data-resource="quality-form">
+            <i class="fas fa-download"></i> Download
+          </button>
+        </div>
+      </div>
+      
+      <!-- Resource 5 -->
+      <div class="resource-card fade-in" data-category="guides" data-tags="finance,analysis">
+        <div class="resource-header">
+          <div class="resource-type">
+            <i class="fas fa-chart-pie"></i>
+          </div>
+          <h3 class="resource-title">Farm Profitability Analysis Guide</h3>
+        </div>
+        <div class="resource-content">
+          <p class="resource-description">Learn how to calculate your farm's profitability, identify cost-saving opportunities, and make data-driven decisions.</p>
+          <div class="resource-meta">
+            <span><i class="far fa-file-pdf"></i> PDF Guide</span>
+            <span><i class="fas fa-language"></i> 3 Languages</span>
+          </div>
+        </div>
+        <div class="resource-footer">
+          <div class="resource-tags">
+            <span class="resource-tag">Finance</span>
+            <span class="resource-tag">Analysis</span>
+          </div>
+          <button class="download-btn" data-resource="profitability-guide">
+            <i class="fas fa-download"></i> Download
+          </button>
+        </div>
+      </div>
+      
+      <!-- Resource 6 -->
+      <div class="resource-card fade-in" data-category="tools" data-tags="livestock,health">
+        <div class="resource-header">
+          <div class="resource-type">
+            <i class="fas fa-paw"></i>
+          </div>
+          <h3 class="resource-title">Livestock Health Tracker</h3>
+        </div>
+        <div class="resource-content">
+          <p class="resource-description">Digital tool to track livestock health, vaccinations, and treatments. Designed for small to medium herds.</p>
+          <div class="resource-meta">
+            <span><i class="fas fa-tools"></i> Mobile App</span>
+            <span><i class="fas fa-mobile-alt"></i> Android & iOS</span>
+          </div>
+        </div>
+        <div class="resource-footer">
+          <div class="resource-tags">
+            <span class="resource-tag">Livestock</span>
+            <span class="resource-tag">Health</span>
+          </div>
+          <button class="download-btn" data-resource="livestock-tracker">
+            <i class="fas fa-external-link-alt"></i> Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Tutorials -->
+  <section class="tutorials-section">
+    <h2 class="tutorials-title">Video Tutorials</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Watch step-by-step tutorials on using digital farming tools and technology.</p>
+    
+    <div class="tutorials-grid">
+      <div class="tutorial-card fade-in">
+        <div class="tutorial-thumbnail" onclick="playTutorial('tutorial1')">
+          <img src="https://images.unsplash.com/photo-1592841200221-7ef5d96d3e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Expense tracking tutorial">
+          <div class="play-overlay">
+            <div class="play-icon">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+        </div>
+        <div class="tutorial-info">
+          <h3 class="tutorial-name">How to Track Farm Expenses</h3>
+          <div class="tutorial-duration">
+            <i class="far fa-clock"></i>
+            <span>8 minutes</span>
+          </div>
+          <p>Learn to categorize and track all farm expenses using simple digital tools.</p>
+        </div>
+      </div>
+      
+      <div class="tutorial-card fade-in">
+        <div class="tutorial-thumbnail" onclick="playTutorial('tutorial2')">
+          <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Weather data tutorial">
+          <div class="play-overlay">
+            <div class="play-icon">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+        </div>
+        <div class="tutorial-info">
+          <h3 class="tutorial-name">Using Weather Data for Planting</h3>
+          <div class="tutorial-duration">
+            <i class="far fa-clock"></i>
+            <span>12 minutes</span>
+          </div>
+          <p>How to access and use local weather data to make better planting decisions.</p>
+        </div>
+      </div>
+      
+      <div class="tutorial-card fade-in">
+        <div class="tutorial-thumbnail" onclick="playTutorial('tutorial3')">
+          <img src="https://images.unsplash.com/photo-1549313916-b5af9d8e43d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mobile app tutorial">
+          <div class="play-overlay">
+            <div class="play-icon">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+        </div>
+        <div class="tutorial-info">
+          <h3 class="tutorial-name">Mobile App Setup Guide</h3>
+          <div class="tutorial-duration">
+            <i class="far fa-clock"></i>
+            <span>15 minutes</span>
+          </div>
+          <p>Complete guide to setting up and using farming apps on your smartphone.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="training.html" class="cta-button" style="display: inline-block;">
+        <i class="fas fa-graduation-cap"></i> View All Tutorials
+      </a>
+    </div>
+  </section>
+
+  <!-- Interactive Tools -->
+  <section class="tools-section">
+    <h2 class="section-title">Interactive Farming Tools</h2>
+    <p class="section-subtitle">Try these free digital tools to help with farm planning and decision-making.</p>
+    
+    <div class="tools-grid">
+      <div class="tool-card fade-in">
+        <i class="fas fa-cloud-sun-rain tool-icon"></i>
+        <h3 class="tool-title">Weather Risk Assessment</h3>
+        <p class="tool-desc">Check historical weather patterns in your region and assess risks for upcoming planting seasons.</p>
+        <button class="download-btn" onclick="openTool('weather-tool')">
+          <i class="fas fa-external-link-alt"></i> Open Tool
+        </button>
+      </div>
+      
+      <div class="tool-card fade-in">
+        <i class="fas fa-seedling tool-icon"></i>
+        <h3 class="tool-title">Crop Rotation Planner</h3>
+        <p class="tool-desc">Plan optimal crop rotations for soil health and yield maximization over multiple seasons.</p>
+        <button class="download-btn" onclick="openTool('rotation-planner')">
+          <i class="fas fa-external-link-alt"></i> Open Tool
+        </button>
+      </div>
+      
+      <div class="tool-card fade-in">
+        <i class="fas fa-tint tool-icon"></i>
+        <h3 class="tool-title">Irrigation Calculator</h3>
+        <p class="tool-desc">Calculate optimal irrigation schedules and water requirements for different crops and soil types.</p>
+        <button class="download-btn" onclick="openTool('irrigation-calculator')">
+          <i class="fas fa-external-link-alt"></i> Open Tool
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Counter -->
+  <section class="downloads-counter">
+    <h2 class="counter-title">Resources Helping Farmers Across Africa</h2>
+    <div class="counter-value" id="downloadCounter">12,847</div>
+    <div class="counter-label">Resources Downloaded This Year</div>
+    <p style="margin-top: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">Farmers in 14 African countries are using our free resources to improve their farming operations.</p>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <h2 class="newsletter-title">Get New Resources Directly</h2>
+    <p>Subscribe to our resource newsletter and receive new guides, tools, and tutorials as they're released.</p>
+    
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+      <button type="submit" class="newsletter-btn">
+        <i class="fas fa-envelope"></i> Subscribe
+      </button>
+    </form>
+    
+    <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">We send 1-2 emails per month with new resources. No spam, unsubscribe anytime.</p>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <h2>Need a Specific Resource?</h2>
+    <p>Can't find what you're looking for? Tell us what resources would help you most, and we'll consider creating them.</p>
+    <a href="index.html#contact" class="cta-button">
+      <i class="fas fa-lightbulb"></i> Suggest a Resource
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">
+      <i class="fas fa-seedling"></i>
+    </div>
+    <h3 style="color: var(--accent-yellow); margin-bottom: 10px;">Marcbantu Africa</h3>
+    <p>Smart Farming Through Technology</p>
+    
+    <div class="footer-links">
+      <a href="index.html" class="footer-link">Home</a>
+      <a href="index.html#about" class="footer-link">About</a>
+      <a href="digital-tools.html" class="footer-link">Digital Tools</a>
+      <a href="training.html" class="footer-link">Training</a>
+      <a href="case-studies.html" class="footer-link">Case Studies</a>
+      <a href="resources.html" class="footer-link">Resources</a>
+    </div>
+    
+    <div class="social-icons">
+      <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+    </div>
+    
+    <p>&copy; 2025 Marcbantu Africa. All rights reserved.</p>
+    <p>Empowering African Farmers with Technology</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+    
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const searchTags = document.querySelectorAll('.search-tag');
+    const resourceCards = document.querySelectorAll('.resource-card');
+    const categoryCards = document.querySelectorAll('.category-card');
+    
+    // Filter by search tag
+    searchTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        // Remove active class from all tags
+        searchTags.forEach(t => t.classList.remove('active'));
+        
+        // Add active class to clicked tag
+        tag.classList.add('active');
+        
+        const filterValue = tag.getAttribute('data-tag');
+        
+        // Show/hide resources based on filter
+        if (filterValue === 'all') {
+          resourceCards.forEach(card => {
+            card.style.display = 'flex';
+          });
+        } else {
+          resourceCards.forEach(card => {
+            const categories = card.getAttribute('data-category');
+            if (categories.includes(filterValue)) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        }
+        
+        // Also filter category cards
+        if (filterValue === 'all') {
+          categoryCards.forEach(card => {
+            card.style.display = 'flex';
+          });
+        } else {
+          categoryCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filterValue === 'guides' && ['planning', 'finance', 'production', 'technology'].includes(category)) {
+              card.style.display = 'flex';
+            } else if (filterValue === 'templates' && ['planning', 'finance'].includes(category)) {
+              card.style.display = 'flex';
+            } else if (filterValue === 'tools' && ['planning', 'production', 'technology'].includes(category)) {
+              card.style.display = 'flex';
+            } else if (filterValue === 'videos' && ['technology'].includes(category)) {
+              card.style.display = 'flex';
+            } else if (filterValue === 'mobile' && ['technology'].includes(category)) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        }
+      });
+    });
+    
+    // Live search functionality
+    searchInput.addEventListener('input', () => {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      
+      if (searchTerm === '') {
+        // Show all cards if search is empty
+        resourceCards.forEach(card => {
+          card.style.display = 'flex';
+        });
+        return;
+      }
+      
+      resourceCards.forEach(card => {
+        const title = card.querySelector('.resource-title').textContent.toLowerCase();
+        const description = card.querySelector('.resource-description').textContent.toLowerCase();
+        const tags = card.getAttribute('data-tags').toLowerCase();
+        
+        if (title.includes(searchTerm) || description.includes(searchTerm) || tags.includes(searchTerm)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+    
+    // Category card filtering
+    categoryCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const category = card.getAttribute('data-category');
+        
+        // Show only resources matching this category
+        resourceCards.forEach(resource => {
+          const resourceCategories = resource.getAttribute('data-category');
+          if (resourceCategories.includes(category)) {
+            resource.style.display = 'flex';
+          } else {
+            resource.style.display = 'none';
+          }
+        });
+        
+        // Update search tags to reflect selection
+        searchTags.forEach(tag => tag.classList.remove('active'));
+        document.querySelector('.search-tag[data-tag="all"]').classList.add('active');
+        
+        // Scroll to resources section
+        document.querySelector('.resources-grid').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    
+    // Download button functionality
+    const downloadButtons = document.querySelectorAll('.download-btn');
+    const downloadCounter = document.getElementById('downloadCounter');
+    
+    downloadButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const resourceName = this.getAttribute('data-resource');
+        const resourceTitles = {
+          'expense-tracker': 'Farm Expense Tracker Template',
+          'smartphone-guide': 'Smartphone Farming Guide',
+          'planting-calculator': 'Planting Date Calculator',
+          'quality-form': 'Crop Quality Assessment Form',
+          'profitability-guide': 'Farm Profitability Analysis Guide',
+          'livestock-tracker': 'Livestock Health Tracker'
+        };
+        
+        const resourceTitle = resourceTitles[resourceName] || 'Resource';
+        
+        // In a real implementation, this would trigger a download
+        // For this demo, we'll show a confirmation message
+        alert(`Thank you for downloading "${resourceTitle}"! Your download will begin shortly.`);
+        
+        // Animate download counter
+        let currentCount = parseInt(downloadCounter.textContent.replace(/,/g, ''));
+        currentCount++;
+        downloadCounter.textContent = currentCount.toLocaleString();
+        
+        // Add animation effect
+        downloadCounter.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+          downloadCounter.style.transform = 'scale(1)';
+        }, 300);
+      });
+    });
+    
+    // Tutorial playback
+    function playTutorial(tutorialId) {
+      const tutorialTitles = {
+        'tutorial1': 'How to Track Farm Expenses',
+        'tutorial2': 'Using Weather Data for Planting',
+        'tutorial3': 'Mobile App Setup Guide'
+      };
+      
+      const tutorialTitle = tutorialTitles[tutorialId] || 'Tutorial';
+      
+      alert(`Playing "${tutorialTitle}" video tutorial. In a real implementation, this would open a video player.`);
+    }
+    
+    // Tool opening
+    function openTool(toolId) {
+      const toolTitles = {
+        'weather-tool': 'Weather Risk Assessment Tool',
+        'rotation-planner': 'Crop Rotation Planner',
+        'irrigation-calculator': 'Irrigation Calculator'
+      };
+      
+      const toolTitle = toolTitles[toolId] || 'Tool';
+      
+      alert(`Opening "${toolTitle}". In a real implementation, this would launch the interactive tool.`);
+    }
+    
+    // Newsletter subscription
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = this.querySelector('input[type="email"]').value;
+      
+      // In a real implementation, this would submit to a server
+      alert(`Thank you for subscribing with ${email}! You'll receive our next resource newsletter soon.`);
+      
+      // Reset form
+      this.reset();
+    });
+    
+    // Animated download counter on scroll
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Animate counter from 0 to final value
+          let current = 0;
+          const finalValue = 12847;
+          const increment = finalValue / 100;
+          const counterElement = document.getElementById('downloadCounter');
+          
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= finalValue) {
+              current = finalValue;
+              clearInterval(timer);
+            }
+            counterElement.textContent = Math.floor(current).toLocaleString();
+          }, 20);
+          
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    counterObserver.observe(document.querySelector('.downloads-counter'));
+    
+    // Fade in elements on scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    fadeElements.forEach(el => {
+      fadeObserver.observe(el);
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.nav');
+      if (window.scrollY > 100) {
+        nav.style.padding = '10px 0';
+      } else {
+        nav.style.padding = '15px 0';
+      }
+    });
+  </script>
+</body>
+</html>

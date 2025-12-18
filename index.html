@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcbantu Africa | Smart Farming Through Technology</title>
+  <meta name="description" content="Marcbantu Africa is a software and technology-driven agricultural company helping African farmers become better managers through simple digital tools." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-green: #0f3d2e;
+      --secondary-green: #145c43;
+      --dark-green: #0b2d22;
+      --accent-yellow: #f4c430;
+      --light-yellow: #fef4d9;
+      --white: #ffffff;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--primary-green);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    header {
+      padding: 100px 20px;
+      text-align: center;
+      background: linear-gradient(rgba(15,61,46,0.9), rgba(15,61,46,0.85)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+      animation: fadeInDown 1s ease-out;
+    }
+    
+    header p {
+      font-size: 1.4rem;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      animation: fadeInUp 1s ease-out 0.3s both;
+    }
+    
+    .logo {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--accent-yellow);
+      animation: pulse 2s infinite alternate;
+    }
+    
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: var(--accent-yellow);
+      text-align: center;
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background-color: var(--accent-yellow);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .card {
+      background-color: var(--secondary-green);
+      padding: 30px;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background-color: var(--accent-yellow);
+    }
+    
+    .card h3 {
+      margin-top: 0;
+      color: var(--accent-yellow);
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .card-icon {
+      font-size: 1.8rem;
+    }
+    
+    .card p {
+      margin-bottom: 0;
+    }
+    
+    footer {
+      background-color: var(--dark-green);
+      text-align: center;
+      padding: 50px 20px 30px;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--accent-yellow);
+    }
+    
+    .cta {
+      background-color: var(--accent-yellow);
+      color: var(--primary-green);
+      padding: 16px 35px;
+      display: inline-block;
+      margin-top: 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      border: 2px solid var(--accent-yellow);
+    }
+    
+    .cta:hover {
+      background-color: transparent;
+      color: var(--accent-yellow);
+    }
+    
+    .cta-secondary {
+      background-color: transparent;
+      color: var(--accent-yellow);
+      border: 2px solid var(--accent-yellow);
+    }
+    
+    .cta-secondary:hover {
+      background-color: var(--accent-yellow);
+      color: var(--primary-green);
+    }
+    
+    .animated-bg {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .animated-bg::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(244,196,48,0.1) 0%, rgba(15,61,46,0) 70%);
+      top: -50%;
+      left: -50%;
+      animation: rotate 20s linear infinite;
+      z-index: 0;
+    }
+    
+    .animated-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+    
+    .feature-item {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--accent-yellow);
+      margin-bottom: 20px;
+    }
+    
+    .feature-item h3 {
+      color: var(--accent-yellow);
+      margin-bottom: 15px;
+    }
+    
+    .stats-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin: 60px 0;
+      gap: 20px;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      min-width: 180px;
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: var(--accent-yellow);
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    .contact-form {
+      background-color: var(--secondary-green);
+      padding: 40px;
+      border-radius: 12px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent-yellow);
+    }
+    
+    .form-group input, 
+    .form-group textarea, 
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      color: var(--white);
+      font-size: 1rem;
+    }
+    
+    .form-group input:focus, 
+    .form-group textarea:focus, 
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent-yellow);
+    }
+    
+    .tech-demo {
+      background-color: rgba(20, 92, 67, 0.3);
+      border-radius: 12px;
+      padding: 30px;
+      margin: 40px 0;
+      text-align: center;
+    }
+    
+    .demo-visual {
+      height: 200px;
+      background: linear-gradient(135deg, rgba(244,196,48,0.1) 0%, rgba(15,61,46,0.2) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .demo-visual::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23f4c430' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+      animation: moveBackground 20s linear infinite;
+    }
+    
+    .demo-icon {
+      font-size: 4rem;
+      color: var(--accent-yellow);
+      z-index: 1;
+    }
+    
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: rgba(11, 45, 34, 0.95);
+      padding: 15px 0;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    
+    .nav-logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent-yellow);
+      text-decoration: none;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav-link {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link:hover {
+      color: var(--accent-yellow);
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes pulse {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.05);
+      }
+    }
+    
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes moveBackground {
+      from {
+        transform: translateX(0) translateY(0);
+      }
+      to {
+        transform: translateX(-50%) translateY(-50%);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+      
+      header p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--dark-green);
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .stats-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Marcbantu Africa</a>
+      <button class="mobile-menu-btn" id="menuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Solutions</a>
+        <a href="#impact" class="nav-link">Impact</a>
+        <a href="#vision" class="nav-link">Vision</a>
+        <a href="#contact" class="nav-link">Connect</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="logo">
+      <i class="fas fa-seedling"></i>
+    </div>
+    <h1>Marcbantu Africa</h1>
+    <p>Smart Farming Through Technology<br />Transforming African Agriculture with Digital Tools</p>
+    <a href="#services" class="cta">Explore Our Digital Solutions</a>
+  </header>
+
+  <section id="about" class="animated-bg">
+    <h2 class="section-title">About Our Mission</h2>
+    <p style="text-align: center; max-width: 900px; margin: 0 auto 40px;">
+      Marcbantu Africa is a technology-driven agricultural company focused on helping farmers manage their farms as profitable and sustainable businesses. We transform complex technology into simple, practical programs that support better planning, record keeping, and decision-making.
+    </p>
+    
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-number" id="farmersCount">0</div>
+        <div class="stat-label">Farmers Empowered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="farmsCount">0</div>
+        <div class="stat-label">Farms Supported</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="regionsCount">0</div>
+        <div class="stat-label">Regions Reached</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="solutionsCount">0</div>
+        <div class="stat-label">Digital Solutions</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="section-title">Our Digital Solutions</h2>
+    <p style="text-align: center; max-width: 900px; margin: 0 auto 40px;">
+      We provide a range of technology-driven solutions designed specifically for African agricultural contexts.
+    </p>
+    
+    <div class="cards">
+      <div class="card">
+        <h3><i class="fas fa-tablet-alt card-icon"></i> Farm Management Programs</h3>
+        <p>Simple digital tools that help farmers track expenses, income, production, and performance with clarity and ease.</p>
+        <div class="tech-demo" style="margin-top: 20px;">
+          <div class="demo-visual">
+            <i class="fas fa-chart-line demo-icon"></i>
+          </div>
+          <p>Interactive dashboards for real-time farm insights</p>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h3><i class="fas fa-graduation-cap card-icon"></i> Technology Training</h3>
+        <p>Practical guidance on using basic software and digital systems to improve farm operations and management.</p>
+        <div class="tech-demo" style="margin-top: 20px;">
+          <div class="demo-visual">
+            <i class="fas fa-mobile-alt demo-icon"></i>
+          </div>
+          <p>Mobile-first training for accessibility</p>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h3><i class="fas fa-database card-icon"></i> Data-Driven Decision Support</h3>
+        <p>We help farmers move from guesswork to informed decisions using farm data, analytics, and predictive insights.</p>
+        <div class="tech-demo" style="margin-top: 20px;">
+          <div class="demo-visual">
+            <i class="fas fa-robot demo-icon"></i>
+          </div>
+          <p>AI-powered insights for better crop planning</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact" class="animated-bg">
+    <h2 class="section-title">Technology In Action</h2>
+    
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <i class="fas fa-cloud-sun"></i>
+        </div>
+        <h3>Weather Intelligence</h3>
+        <p>Localized weather data integration for optimal planting and harvesting decisions.</p>
+      </div>
+      
+      <div class="feature-item">
+        <div class="feature-icon">
+          <i class="fas fa-tractor"></i>
+        </div>
+        <h3>Resource Optimization</h3>
+        <p>Digital tools to maximize water, fertilizer, and labor efficiency.</p>
+      </div>
+      
+      <div class="feature-item">
+        <div class="feature-icon">
+          <i class="fas fa-handshake"></i>
+        </div>
+        <h3>Market Connectivity</h3>
+        <p>Platforms connecting farmers directly with buyers and suppliers.</p>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 50px;">
+      <a href="#contact" class="cta cta-secondary">See How Technology Can Transform Your Farm</a>
+    </div>
+  </section>
+
+  <section id="audience">
+    <h2 class="section-title">Who We Serve</h2>
+    <p style="text-align: center; max-width: 900px; margin: 0 auto;">
+      Our solutions are designed for small to medium-scale farmers, agripreneurs, cooperatives, and farm managers across Africa who want to improve productivity, efficiency, and profitability through accessible technology.
+    </p>
+  </section>
+
+  <section id="vision" class="animated-bg">
+    <h2 class="section-title">Our Vision For African Agriculture</h2>
+    <p style="text-align: center; max-width: 900px; margin: 0 auto 40px;">
+      To empower African agriculture through smart management systems and accessible technology that supports sustainable growth, resilience, and prosperity for farming communities.
+    </p>
+    
+    <div class="cards">
+      <div class="card">
+        <h3><i class="fas fa-leaf card-icon"></i> Sustainability</h3>
+        <p>Promoting farming practices that protect the environment while increasing yields.</p>
+      </div>
+      
+      <div class="card">
+        <h3><i class="fas fa-users card-icon"></i> Community</h3>
+        <p>Building networks of farmers who share knowledge and support each other.</p>
+      </div>
+      
+      <div class="card">
+        <h3><i class="fas fa-bolt card-icon"></i> Innovation</h3>
+        <p>Continuously developing new tools to address emerging challenges in agriculture.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Connect With Us</h2>
+    <p style="text-align: center; max-width: 900px; margin: 0 auto 40px;">
+      Interested in learning how technology can transform your farming operations? Get in touch with our team.
+    </p>
+    
+    <div class="contact-form">
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="farmType">Type of Farming</label>
+          <select id="farmType" required>
+            <option value="" disabled selected>Select your farm type</option>
+            <option value="crop">Crop Farming</option>
+            <option value="livestock">Livestock Farming</option>
+            <option value="mixed">Mixed Farming</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">How can we help you?</label>
+          <textarea id="message" rows="5" placeholder="Tell us about your farm and what challenges you're facing..."></textarea>
+        </div>
+        
+        <div style="text-align: center;">
+          <button type="submit" class="cta">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div style="margin-bottom: 30px;">
+      <div class="logo" style="font-size: 2rem; margin-bottom: 20px;">
+        <i class="fas fa-seedling"></i>
+      </div>
+      <h3 style="color: var(--accent-yellow); margin-bottom: 10px;">Marcbantu Africa</h3>
+      <p>Smart Farming Through Technology</p>
+    </div>
+    
+    <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px;">
+      <a href="#" style="color: var(--white); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+      <a href="#" style="color: var(--white); font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+      <a href="#" style="color: var(--white); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+      <a href="#" style="color: var(--white); font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+    </div>
+    
+    <p>&copy; 2025 Marcbantu Africa. All rights reserved.</p>
+    <p>Empowering African Farmers with Technology</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+    
+    // Animated counters
+    function animateCounter(elementId, finalValue, duration = 2000) {
+      let element = document.getElementById(elementId);
+      let startValue = 0;
+      let increment = finalValue / (duration / 16); // 60fps
+      let currentValue = startValue;
+      
+      const timer = setInterval(() => {
+        currentValue += increment;
+        if (currentValue >= finalValue) {
+          currentValue = finalValue;
+          clearInterval(timer);
+        }
+        element.textContent = Math.floor(currentValue);
+      }, 16);
+    }
+    
+    // Start counters when section is in view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter('farmersCount', 1250);
+          animateCounter('farmsCount', 890);
+          animateCounter('regionsCount', 14);
+          animateCounter('solutionsCount', 8);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    observer.observe(document.getElementById('about'));
+    
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const farmType = document.getElementById('farmType').value;
+      const message = document.getElementById('message').value;
+      
+      // In a real application, you would send this data to a server
+      // For this demo, we'll just show a success message
+      alert(`Thank you ${name}! We've received your message about ${farmType} farming. Our team will contact you at ${email} soon to discuss how technology can help your farm.`);
+      
+      // Reset form
+      document.getElementById('contactForm').reset();
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if(targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Add scroll effect to navbar
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.nav');
+      if (window.scrollY > 100) {
+        nav.style.backgroundColor = 'rgba(11, 45, 34, 0.98)';
+        nav.style.padding = '10px 0';
+      } else {
+        nav.style.backgroundColor = 'rgba(11, 45, 34, 0.95)';
+        nav.style.padding = '15px 0';
+      }
+    });
+  </script>
+</body>
+</html>

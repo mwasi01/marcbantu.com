@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training Programs | Marcbantu Africa</title>
+  <meta name="description" content="Technology training programs for African farmers. Learn to use digital tools for farm management, data tracking, and informed decision-making." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-green: #0f3d2e;
+      --secondary-green: #145c43;
+      --dark-green: #0b2d22;
+      --accent-yellow: #f4c430;
+      --light-yellow: #fef4d9;
+      --white: #ffffff;
+      --light-green: #1e7a5c;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--primary-green);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: rgba(11, 45, 34, 0.98);
+      padding: 15px 0;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    
+    .nav-logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent-yellow);
+      text-decoration: none;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav-link {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .nav-link:hover {
+      color: var(--accent-yellow);
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    .hero {
+      padding: 140px 20px 80px;
+      text-align: center;
+      background: linear-gradient(rgba(15,61,46,0.9), rgba(15,61,46,0.85)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+      background-size: cover;
+      background-position: center;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+    
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--accent-yellow);
+      text-align: center;
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background-color: var(--accent-yellow);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 50px;
+      opacity: 0.9;
+    }
+    
+    .training-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+    
+    .training-card {
+      background-color: var(--secondary-green);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(244,196,48,0.2);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .training-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    .training-level {
+      padding: 10px 25px;
+      background-color: rgba(244,196,48,0.2);
+      text-align: center;
+      font-weight: bold;
+      color: var(--accent-yellow);
+      border-bottom: 1px solid rgba(244,196,48,0.3);
+    }
+    
+    .training-header {
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .training-icon {
+      font-size: 2.5rem;
+      color: var(--accent-yellow);
+      flex-shrink: 0;
+    }
+    
+    .training-title {
+      margin: 0;
+      color: var(--accent-yellow);
+      font-size: 1.8rem;
+    }
+    
+    .training-content {
+      padding: 0 25px 25px;
+      flex-grow: 1;
+    }
+    
+    .training-duration {
+      display: inline-block;
+      background-color: rgba(244,196,48,0.1);
+      padding: 5px 15px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+      color: var(--accent-yellow);
+    }
+    
+    .training-features {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+    
+    .training-features li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .training-features li:last-child {
+      border-bottom: none;
+    }
+    
+    .feature-icon {
+      color: var(--accent-yellow);
+      flex-shrink: 0;
+    }
+    
+    .training-footer {
+      padding: 20px 25px;
+      background-color: rgba(0,0,0,0.1);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: auto;
+    }
+    
+    .schedule-container {
+      background-color: var(--dark-green);
+      border-radius: 12px;
+      padding: 40px;
+      margin: 60px 0;
+    }
+    
+    .schedule-title {
+      color: var(--accent-yellow);
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .schedule-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    
+    .schedule-tab {
+      background-color: rgba(244,196,48,0.1);
+      color: var(--white);
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .schedule-tab.active {
+      background-color: var(--accent-yellow);
+      color: var(--primary-green);
+    }
+    
+    .schedule-tab:hover:not(.active) {
+      background-color: rgba(244,196,48,0.2);
+    }
+    
+    .schedule-content {
+      display: none;
+    }
+    
+    .schedule-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .schedule-item {
+      background-color: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      border-left: 4px solid var(--accent-yellow);
+    }
+    
+    .schedule-date {
+      min-width: 120px;
+      text-align: center;
+      padding: 10px;
+      background-color: rgba(244,196,48,0.1);
+      border-radius: 6px;
+    }
+    
+    .schedule-date .month {
+      display: block;
+      font-size: 1rem;
+      color: var(--accent-yellow);
+      font-weight: bold;
+    }
+    
+    .schedule-date .day {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--white);
+    }
+    
+    .schedule-details {
+      flex-grow: 1;
+    }
+    
+    .schedule-details h4 {
+      margin: 0 0 10px;
+      color: var(--accent-yellow);
+      font-size: 1.3rem;
+    }
+    
+    .schedule-details p {
+      margin: 0 0 10px;
+      opacity: 0.9;
+    }
+    
+    .schedule-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .meta-icon {
+      color: var(--accent-yellow);
+    }
+    
+    .schedule-action {
+      margin-left: auto;
+    }
+    
+    .certification-section {
+      background-color: var(--secondary-green);
+      border-radius: 12px;
+      padding: 50px;
+      margin: 60px 0;
+      text-align: center;
+    }
+    
+    .certification-title {
+      color: var(--accent-yellow);
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    
+    .certification-badges {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+    
+    .badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .badge-icon {
+      width: 100px;
+      height: 100px;
+      background-color: rgba(244,196,48,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: var(--accent-yellow);
+      border: 3px solid var(--accent-yellow);
+    }
+    
+    .badge-name {
+      font-weight: bold;
+      color: var(--accent-yellow);
+    }
+    
+    .instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+    
+    .instructor-card {
+      background-color: var(--secondary-green);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      padding: 30px;
+    }
+    
+    .instructor-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: var(--accent-yellow);
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: var(--primary-green);
+      font-weight: bold;
+      border: 5px solid rgba(244,196,48,0.3);
+    }
+    
+    .instructor-name {
+      color: var(--accent-yellow);
+      font-size: 1.5rem;
+      margin: 0 0 10px;
+    }
+    
+    .instructor-title {
+      opacity: 0.8;
+      margin: 0 0 15px;
+      font-style: italic;
+    }
+    
+    .instructor-bio {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    
+    .training-form {
+      background-color: var(--dark-green);
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .form-title {
+      color: var(--accent-yellow);
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+    
+    .form-row .form-group {
+      flex: 1;
+      margin-bottom: 0;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent-yellow);
+    }
+    
+    .form-group input, 
+    .form-group textarea, 
+    .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      color: var(--white);
+      font-size: 1rem;
+    }
+    
+    .form-group input:focus, 
+    .form-group textarea:focus, 
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent-yellow);
+    }
+    
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    
+    .checkbox-label input[type="checkbox"] {
+      width: auto;
+    }
+    
+    .form-actions {
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .cta-button {
+      background-color: var(--accent-yellow);
+      color: var(--primary-green);
+      padding: 16px 40px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .cta-button:hover {
+      background-color: var(--white);
+      transform: translateY(-3px);
+    }
+    
+    .secondary-button {
+      background-color: transparent;
+      color: var(--accent-yellow);
+      border: 2px solid var(--accent-yellow);
+    }
+    
+    .secondary-button:hover {
+      background-color: var(--accent-yellow);
+      color: var(--primary-green);
+    }
+    
+    footer {
+      background-color: var(--dark-green);
+      text-align: center;
+      padding: 50px 20px 30px;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+      margin-top: 80px;
+    }
+    
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--accent-yellow);
+    }
+    
+    .footer-logo {
+      font-size: 2rem;
+      color: var(--accent-yellow);
+      margin-bottom: 20px;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    
+    .footer-link {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-link:hover {
+      color: var(--accent-yellow);
+    }
+    
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .social-icon {
+      color: var(--white);
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      color: var(--accent-yellow);
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--dark-green);
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .training-cards {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+      
+      .schedule-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .schedule-action {
+        margin-left: 0;
+        margin-top: 15px;
+        width: 100%;
+      }
+      
+      .schedule-action .cta-button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Marcbantu Africa</a>
+      <button class="mobile-menu-btn" id="menuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="digital-tools.html" class="nav-link">Digital Tools</a>
+        <a href="training.html" class="nav-link active">Training</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1>Technology Training for Farmers</h1>
+    <p>Learn to harness digital tools for better farm management, increased yields, and sustainable agricultural practices across Africa.</p>
+    <a href="#upcoming" class="cta-button">View Upcoming Workshops</a>
+  </header>
+
+  <!-- Training Programs -->
+  <section>
+    <h2 class="section-title">Our Training Programs</h2>
+    <p class="section-subtitle">We offer tiered training programs designed for farmers at different technology comfort levels. All programs are hands-on and practical.</p>
+    
+    <div class="training-cards">
+      <!-- Beginner Program -->
+      <div class="training-card fade-in">
+        <div class="training-level">BEGINNER LEVEL</div>
+        <div class="training-header">
+          <i class="fas fa-mobile-alt training-icon"></i>
+          <h3 class="training-title">Digital Basics for Farming</h3>
+        </div>
+        <div class="training-content">
+          <span class="training-duration">2-Day Workshop</span>
+          <p>Perfect for farmers new to technology. Learn smartphone basics, internet usage, and introductory farm management apps.</p>
+          <ul class="training-features">
+            <li><i class="fas fa-check feature-icon"></i> Smartphone setup & navigation</li>
+            <li><i class="fas fa-check feature-icon"></i> Basic internet & data usage</li>
+            <li><i class="fas fa-check feature-icon"></i> Introduction to farm apps</li>
+            <li><i class="fas fa-check feature-icon"></i> Digital safety & security basics</li>
+            <li><i class="fas fa-check feature-icon"></i> Voice commands for accessibility</li>
+          </ul>
+        </div>
+        <div class="training-footer">
+          <button class="cta-button secondary-button" onclick="openRegistration('beginner')">
+            <i class="fas fa-calendar-plus"></i> Register Interest
+          </button>
+        </div>
+      </div>
+      
+      <!-- Intermediate Program -->
+      <div class="training-card fade-in">
+        <div class="training-level">INTERMEDIATE LEVEL</div>
+        <div class="training-header">
+          <i class="fas fa-chart-line training-icon"></i>
+          <h3 class="training-title">Farm Data Management</h3>
+        </div>
+        <div class="training-content">
+          <span class="training-duration">3-Day Intensive</span>
+          <p>For farmers comfortable with basics. Learn to track expenses, record yields, and analyze farm performance data.</p>
+          <ul class="training-features">
+            <li><i class="fas fa-check feature-icon"></i> Digital expense tracking</li>
+            <li><i class="fas fa-check feature-icon"></i> Yield & production recording</li>
+            <li><i class="fas fa-check feature-icon"></i> Basic data analysis techniques</li>
+            <li><i class="fas fa-check feature-icon"></i> Generating simple farm reports</li>
+            <li><i class="fas fa-check feature-icon"></i> Using data for planting decisions</li>
+          </ul>
+        </div>
+        <div class="training-footer">
+          <button class="cta-button secondary-button" onclick="openRegistration('intermediate')">
+            <i class="fas fa-calendar-plus"></i> Register Interest
+          </button>
+        </div>
+      </div>
+      
+      <!-- Advanced Program -->
+      <div class="training-card fade-in">
+        <div class="training-level">ADVANCED LEVEL</div>
+        <div class="training-header">
+          <i class="fas fa-robot training-icon"></i>
+          <h3 class="training-title">Advanced Farm Analytics</h3>
+        </div>
+        <div class="training-content">
+          <span class="training-duration">5-Day Masterclass</span>
+          <p>For farmers ready to leverage data for predictive insights and advanced farm optimization strategies.</p>
+          <ul class="training-features">
+            <li><i class="fas fa-check feature-icon"></i> Predictive yield modeling</li>
+            <li><i class="fas fa-check feature-icon"></i> Advanced cost-benefit analysis</li>
+            <li><i class="fas fa-check feature-icon"></i> Weather data integration</li>
+            <li><i class="fas fa-check feature-icon"></i> Market trend analysis</li>
+            <li><i class="fas fa-check feature-icon"></i> Creating farm optimization plans</li>
+          </ul>
+        </div>
+        <div class="training-footer">
+          <button class="cta-button secondary-button" onclick="openRegistration('advanced')">
+            <i class="fas fa-calendar-plus"></i> Register Interest
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Schedule -->
+  <section id="upcoming">
+    <div class="schedule-container">
+      <h2 class="schedule-title">Upcoming Training Sessions</h2>
+      
+      <div class="schedule-tabs">
+        <button class="schedule-tab active" data-region="all">All Regions</button>
+        <button class="schedule-tab" data-region="east">East Africa</button>
+        <button class="schedule-tab" data-region="west">West Africa</button>
+        <button class="schedule-tab" data-region="south">Southern Africa</button>
+      </div>
+      
+      <div id="schedule-all" class="schedule-content active">
+        <!-- East Africa -->
+        <div class="schedule-item" data-region="east">
+          <div class="schedule-date">
+            <span class="month">JUNE</span>
+            <span class="day">15-16</span>
+          </div>
+          <div class="schedule-details">
+            <h4>Digital Basics for Farming</h4>
+            <p>Introduction to smartphone technology and basic farm management apps. Perfect for beginners.</p>
+            <div class="schedule-meta">
+              <div class="meta-item">
+                <i class="fas fa-map-marker-alt meta-icon"></i>
+                <span>Nairobi, Kenya</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-clock meta-icon"></i>
+                <span>9:00 AM - 4:00 PM</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-user meta-icon"></i>
+                <span>Max 25 participants</span>
+              </div>
+            </div>
+          </div>
+          <div class="schedule-action">
+            <button class="cta-button secondary-button" onclick="openRegistration('schedule-1')">
+              <i class="fas fa-user-plus"></i> Register
+            </button>
+          </div>
+        </div>
+        
+        <!-- West Africa -->
+        <div class="schedule-item" data-region="west">
+          <div class="schedule-date">
+            <span class="month">JUNE</span>
+            <span class="day">22-24</span>
+          </div>
+          <div class="schedule-details">
+            <h4>Farm Data Management</h4>
+            <p>Learn to track expenses, record yields, and analyze farm performance data for better decisions.</p>
+            <div class="schedule-meta">
+              <div class="meta-item">
+                <i class="fas fa-map-marker-alt meta-icon"></i>
+                <span>Accra, Ghana</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-clock meta-icon"></i>
+                <span>8:30 AM - 3:30 PM</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-user meta-icon"></i>
+                <span>Max 30 participants</span>
+              </div>
+            </div>
+          </div>
+          <div class="schedule-action">
+            <button class="cta-button secondary-button" onclick="openRegistration('schedule-2')">
+              <i class="fas fa-user-plus"></i> Register
+            </button>
+          </div>
+        </div>
+        
+        <!-- Southern Africa -->
+        <div class="schedule-item" data-region="south">
+          <div class="schedule-date">
+            <span class="month">JULY</span>
+            <span class="day">5-9</span>
+          </div>
+          <div class="schedule-details">
+            <h4>Advanced Farm Analytics</h4>
+            <p>Masterclass in predictive modeling, cost-benefit analysis, and farm optimization strategies.</p>
+            <div class="schedule-meta">
+              <div class="meta-item">
+                <i class="fas fa-map-marker-alt meta-icon"></i>
+                <span>Johannesburg, South Africa</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-clock meta-icon"></i>
+                <span>9:00 AM - 5:00 PM</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-user meta-icon"></i>
+                <span>Max 20 participants</span>
+              </div>
+            </div>
+          </div>
+          <div class="schedule-action">
+            <button class="cta-button secondary-button" onclick="openRegistration('schedule-3')">
+              <i class="fas fa-user-plus"></i> Register
+            </button>
+          </div>
+        </div>
+        
+        <!-- East Africa 2 -->
+        <div class="schedule-item" data-region="east">
+          <div class="schedule-date">
+            <span class="month">JULY</span>
+            <span class="day">18-19</span>
+          </div>
+          <div class="schedule-details">
+            <h4>Digital Basics for Farming</h4>
+            <p>Introduction to smartphone technology and basic farm management apps. Perfect for beginners.</p>
+            <div class="schedule-meta">
+              <div class="meta-item">
+                <i class="fas fa-map-marker-alt meta-icon"></i>
+                <span>Kampala, Uganda</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-clock meta-icon"></i>
+                <span>9:00 AM - 4:00 PM</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-user meta-icon"></i>
+                <span>Max 25 participants</span>
+              </div>
+            </div>
+          </div>
+          <div class="schedule-action">
+            <button class="cta-button secondary-button" onclick="openRegistration('schedule-4')">
+              <i class="fas fa-user-plus"></i> Register
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div id="schedule-east" class="schedule-content">
+        <!-- East Africa schedule will be filtered here -->
+      </div>
+      
+      <div id="schedule-west" class="schedule-content">
+        <!-- West Africa schedule will be filtered here -->
+      </div>
+      
+      <div id="schedule-south" class="schedule-content">
+        <!-- Southern Africa schedule will be filtered here -->
+      </div>
+      
+      <div style="text-align: center; margin-top: 40px;">
+        <p>Don't see a workshop in your region? <a href="#request" style="color: var(--accent-yellow);">Request a training session</a> for your community or cooperative.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certification -->
+  <section>
+    <div class="certification-section">
+      <h2 class="certification-title">Earn Digital Farming Certification</h2>
+      <p>Complete our training programs to earn recognized certifications that validate your digital farming skills.</p>
+      
+      <div class="certification-badges">
+        <div class="badge">
+          <div class="badge-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <div class="badge-name">Digital Farming Basics</div>
+          <div>Complete Beginner Level</div>
+        </div>
+        
+        <div class="badge">
+          <div class="badge-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div class="badge-name">Farm Data Analyst</div>
+          <div>Complete Intermediate Level</div>
+        </div>
+        
+        <div class="badge">
+          <div class="badge-icon">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <div class="badge-name">Advanced Farm Strategist</div>
+          <div>Complete Advanced Level</div>
+        </div>
+      </div>
+      
+      <p>Certified farmers receive ongoing support, access to advanced tools, and opportunities to join our network of digital farming experts.</p>
+    </div>
+  </section>
+
+  <!-- Instructors -->
+  <section>
+    <h2 class="section-title">Meet Our Training Team</h2>
+    <p class="section-subtitle">Our instructors are experienced agricultural technologists who understand both farming practices and digital tools.</p>
+    
+    <div class="instructors-grid">
+      <div class="instructor-card fade-in">
+        <div class="instructor-avatar">AK</div>
+        <h3 class="instructor-name">Amina Koffi</h3>
+        <p class="instructor-title">Lead Digital Agriculture Trainer</p>
+        <p class="instructor-bio">Former extension officer with 12 years experience. Specializes in making complex technology accessible to farmers with limited formal education.</p>
+      </div>
+      
+      <div class="instructor-card fade-in">
+        <div class="instructor-avatar">TM</div>
+        <h3 class="instructor-name">Thomas Mwangi</h3>
+        <p class="instructor-title">Data Analytics Specialist</p>
+        <p class="instructor-bio">Agricultural economist turned tech trainer. Helps farmers transform raw data into actionable insights for better decision-making.</p>
+      </div>
+      
+      <div class="instructor-card fade-in">
+        <div class="instructor-avatar">FD</div>
+        <h3 class="instructor-name">Fatima Diallo</h3>
+        <p class="instructor-title">Mobile Technology Expert</p>
+        <p class="instructor-bio">Focuses on smartphone-based solutions for farmers. Develops training materials in multiple local languages for wider accessibility.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Training Request Form -->
+  <section id="request">
+    <h2 class="section-title">Request Training for Your Community</h2>
+    <p class="section-subtitle">Interested in bringing Marcbantu training to your farming community, cooperative, or region? Complete the form below.</p>
+    
+    <div class="training-form">
+      <h3 class="form-title">Training Request Form</h3>
+      <form id="trainingRequestForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="organization">Organization / Cooperative</label>
+            <input type="text" id="organization" placeholder="Name of your farm or group">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" required>
+              <option value="" disabled selected>Select your country</option>
+              <option value="kenya">Kenya</option>
+              <option value="nigeria">Nigeria</option>
+              <option value="ghana">Ghana</option>
+              <option value="tanzania">Tanzania</option>
+              <option value="uganda">Uganda</option>
+              <option value="ethiopia">Ethiopia</option>
+              <option value="south-africa">South Africa</option>
+              <option value="other">Other African Country</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="participants">Expected Participants</label>
+            <select id="participants" required>
+              <option value="" disabled selected>Select number</option>
+              <option value="1-10">1-10 farmers</option>
+              <option value="11-25">11-25 farmers</option>
+              <option value="26-50">26-50 farmers</option>
+              <option value="51-100">51-100 farmers</option>
+              <option value="100+">100+ farmers</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Training Programs of Interest</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="program" value="beginner">
+              Digital Basics for Farming
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="program" value="intermediate">
+              Farm Data Management
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="program" value="advanced">
+              Advanced Farm Analytics
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="program" value="custom">
+              Customized Training
+            </label>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Additional Information</label>
+          <textarea id="message" rows="4" placeholder="Tell us about your farming community, specific needs, and any other relevant information..."></textarea>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="cta-button">
+            <i class="fas fa-paper-plane"></i> Submit Training Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">
+      <i class="fas fa-seedling"></i>
+    </div>
+    <h3 style="color: var(--accent-yellow); margin-bottom: 10px;">Marcbantu Africa</h3>
+    <p>Smart Farming Through Technology</p>
+    
+    <div class="footer-links">
+      <a href="index.html" class="footer-link">Home</a>
+      <a href="index.html#about" class="footer-link">About</a>
+      <a href="digital-tools.html" class="footer-link">Digital Tools</a>
+      <a href="training.html" class="footer-link">Training</a>
+      <a href="case-studies.html" class="footer-link">Case Studies</a>
+      <a href="index.html#contact" class="footer-link">Contact</a>
+    </div>
+    
+    <div class="social-icons">
+      <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+    </div>
+    
+    <p>&copy; 2025 Marcbantu Africa. All rights reserved.</p>
+    <p>Empowering African Farmers with Technology</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+    
+    // Schedule tab functionality
+    const scheduleTabs = document.querySelectorAll('.schedule-tab');
+    const scheduleContents = document.querySelectorAll('.schedule-content');
+    
+    scheduleTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active class from all tabs and contents
+        scheduleTabs.forEach(t => t.classList.remove('active'));
+        scheduleContents.forEach(c => c.classList.remove('active'));
+        
+        // Add active class to clicked tab
+        tab.classList.add('active');
+        
+        // Show corresponding content
+        const region = tab.getAttribute('data-region');
+        const contentId = `schedule-${region}`;
+        document.getElementById(contentId).classList.add('active');
+        
+        // If not "all", filter the schedule items
+        if (region !== 'all') {
+          const allItems = document.querySelectorAll('#schedule-all .schedule-item');
+          const filteredContent = document.getElementById(contentId);
+          filteredContent.innerHTML = '';
+          
+          allItems.forEach(item => {
+            if (item.getAttribute('data-region') === region) {
+              filteredContent.appendChild(item.cloneNode(true));
+            }
+          });
+          
+          // Reattach event listeners to new buttons
+          document.querySelectorAll(`#${contentId} .cta-button`).forEach(btn => {
+            btn.addEventListener('click', function() {
+              const scheduleId = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+              openRegistration(scheduleId);
+            });
+          });
+        }
+      });
+    });
+    
+    // Registration modal function
+    function openRegistration(program) {
+      const programNames = {
+        'beginner': 'Digital Basics for Farming',
+        'intermediate': 'Farm Data Management',
+        'advanced': 'Advanced Farm Analytics',
+        'schedule-1': 'Digital Basics - Nairobi (June 15-16)',
+        'schedule-2': 'Farm Data Management - Accra (June 22-24)',
+        'schedule-3': 'Advanced Analytics - Johannesburg (July 5-9)',
+        'schedule-4': 'Digital Basics - Kampala (July 18-19)'
+      };
+      
+      const programName = programNames[program] || 'Training Program';
+      
+      // In a real implementation, this would open a modal or redirect to a registration page
+      // For this demo, we'll show a confirmation message
+      alert(`Thank you for your interest in "${programName}"! Our team will contact you shortly with registration details and next steps.`);
+      
+      // Scroll to the request form and pre-fill it
+      document.getElementById('request').scrollIntoView({ behavior: 'smooth' });
+      
+      // Pre-fill the program if it's one of the main three
+      if (['beginner', 'intermediate', 'advanced'].includes(program)) {
+        const checkboxes = document.querySelectorAll(`input[name="program"][value="${program}"]`);
+        if (checkboxes.length > 0) {
+          checkboxes[0].checked = true;
+        }
+      }
+    }
+    
+    // Form submission
+    document.getElementById('trainingRequestForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const country = document.getElementById('country').value;
+      const participants = document.getElementById('participants').value;
+      
+      // Get selected programs
+      const selectedPrograms = [];
+      document.querySelectorAll('input[name="program"]:checked').forEach(checkbox => {
+        selectedPrograms.push(checkbox.value);
+      });
+      
+      // Show success message
+      alert(`Thank you ${name}! We've received your training request for ${participants} participants in ${country}. Our training coordinator will contact you at ${email} within 3 business days to discuss your interest in: ${selectedPrograms.join(', ')}.`);
+      
+      // Reset form
+      this.reset();
+    });
+    
+    // Fade in elements on scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    fadeElements.forEach(el => {
+      fadeObserver.observe(el);
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.nav');
+      if (window.scrollY > 100) {
+        nav.style.padding = '10px 0';
+      } else {
+        nav.style.padding = '15px 0';
+      }
+    });
+  </script>
+</body>
+</html>
